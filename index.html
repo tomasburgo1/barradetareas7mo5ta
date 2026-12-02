@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tareas Barbería</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eeeeee;
+            padding: 40px;
+        }
+
+        .contenedor {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 65%;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #222;
+            color: white;
+        }
+
+        .tarea {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #eeeeee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .completada {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>TAREAS PARA BARBERIA</h2>
+
+        <input type="text" id="nuevaTarea"
+        placeholder="Escribir una tarea">
+
+        <button onclick="agregarTarea()">Agregar</button>
+
+        <div id="listaTareas"></div>
+
+    </div>
+
+    <script>
+
+        let tareas = [];
+
+        function mostrarTareas() {
+
+            let lista = document.getElementById("listaTareas");
+
+            lista.innerHTML = "";
+
+            tareas.forEach((tarea, indice) => {
+
+                lista.innerHTML += `
+                    <div class="tarea">
+
+                        <span class="${tarea.completada ? 'completada' : ''}">
+                            ${tarea.nombre}
+                        </span>
+
+                        <div>
+                            <input type="checkbox"
+                            ${tarea.completada ? 'checked' : ''}
+                            onchange="completarTarea(${indice})">
+
+                            <button onclick="modificarTarea(${indice})">
+                                Editar
+                            </button>
+
+                            <button onclick="eliminarTarea(${indice})">
+                                X
+                            </button>
+                        </div>
+
+                    </div>
+                `;
+
+            });
+        }
+
+        function agregarTarea() {
+
+            let input = document.getElementById("nuevaTarea");
+
+            if (input.value.trim() === "") {
+                alert("Escribí una tarea");
+                return;
+            }
+
+            tareas.push({
+                nombre: input.value,
+                completada: false
+            });
+
+            input.value = "";
+
+            mostrarTareas();
+        }
+
+        function eliminarTarea(indice) {
+
+            tareas.splice(indice, 1);
+
+            mostrarTareas();
+        }
+
+        function modificarTarea(indice) {
+
+            let nuevoNombre = prompt("Modificar tarea:",
+            tareas[indice].nombre);
+
+            if (nuevoNombre !== null && nuevoNombre.trim() !== "") {
+                tareas[indice].nombre = nuevoNombre.trim();
+            }
+
+            mostrarTareas();
+        }
+
+        function completarTarea(indice) {
+
+            tareas[indice].completada =
+            !tareas[indice].completada;
+
+            mostrarTareas();
+        }
+
+    </script>
+
+</body>
+</html>
