@@ -11,7 +11,7 @@ let tareas = [];
 
 // Mostrar todas las tareas
 app.get("/tareas", (req, res) => {
-    res.json(tareas);
+    res.render("index");
 });
 
 // Agregar una tarea
@@ -54,14 +54,15 @@ app.delete("/tareas/:id", (req, res) => {
 
     tareas = tareas.filter(t => t.id !== id);
 
-    res.redirect(
-        "Tarea eliminada"
-    );
+   res.json({
+    mensaje: "Tarea eliminada"
+    });
+
 });
 
 const PORT = process.env.PORT || 3000;
 
 // Iniciar servidor
 app.listen(PORT, () => {
-    console.log("Servidor funcionando en puerto 3000");
+    console.log(`Servidor funcionando en puerto ${PORT}`);
 });
