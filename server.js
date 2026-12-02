@@ -59,7 +59,9 @@ app.delete("/tareas/:id", (req, res) => {
     );
 });
 
+const PORT = process.env.PORT || 3000;
+
 // Iniciar servidor
-app.listen(3000, () => {
+app.listen(PORT, () => {
     console.log("Servidor funcionando en puerto 3000");
 });
